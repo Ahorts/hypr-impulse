@@ -20,18 +20,21 @@ IconImage {
     property string fileName: `${domainName}.ico`
     property string faviconFilePath: `${faviconDownloadPath}/${fileName}`
     property string urlToLoad
+    property bool validDomain: /^[a-zA-Z0-9.-]+$/.test(domainName) 
 
     Process {
         id: faviconDownloadProcess
         running: false
-        command: ["bash", "-c", `[ -f ${faviconFilePath} ] || curl -s '${root.faviconUrl}' -o '${faviconFilePath}' -L -H 'User-Agent: ${downloadUserAgent}'`]
+        command: ["bash", "-c", '[ -f "$1" ] || curl -s "$2" -o "$1" -L -H "User-Agent: $3"', "_", root.faviconFilePath, root.faviconUrl, root.downloadUserAgent]
         onExited: (exitCode, exitStatus) => {
             root.urlToLoad = root.faviconFilePath
         }
     }
 
     Component.onCompleted: {
-        faviconDownloadProcess.running = true
+        if (validDomain){
+          faviconDownloadProcess.running = true
+        }
     }
 
     source: Qt.resolvedUrl(root.urlToLoad)
