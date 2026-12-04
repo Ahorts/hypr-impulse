@@ -80,7 +80,7 @@ Singleton {
 
     onIsSuspendingAndNotChargingChanged: {
         if (root.available && isSuspendingAndNotCharging) {
-            Quickshell.execDetached(["bash", "-c", `systemctl hibernate || loginctl hibernate`]);
+            Quickshell.execDetached(["bash", "-c", `systemctl hibernate || loginctl hibernate || systemctl suspend || loginctl suspend`]);
         }
     }
 
