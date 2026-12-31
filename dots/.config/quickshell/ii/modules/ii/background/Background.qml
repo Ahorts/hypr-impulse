@@ -112,6 +112,14 @@ Variants {
         WlrLayershell.layer: (GlobalStates.screenLocked && !scaleAnim.running) ? WlrLayer.Top : WlrLayer.Bottom
         // WlrLayershell.layer: WlrLayer.Bottom
         WlrLayershell.namespace: "quickshell:background"
+        // Let the mouse through to skwd's wallpaper (cursor effects), except over the widgets
+        mask: Config.options.background.skwdActive && !GlobalStates.screenLocked && !mediaModeLoader.active ? widgetsRegion : null
+        Region {
+            id: widgetsRegion
+            Region { item: weatherLoader.item }
+            Region { item: clockLoader.item }
+            Region { item: mediaLoader.item }
+        }
         anchors {
             top: true
             bottom: true
@@ -458,6 +466,7 @@ Variants {
                 }
 
                 FadeLoader {
+                    id: weatherLoader
                     shown: Config.options.background.widgets.weather.enable
                     sourceComponent: WeatherWidget {
                         screenWidth: bgRoot.screen.width
@@ -469,6 +478,7 @@ Variants {
                 }
 
                 FadeLoader {
+                    id: clockLoader
                     shown: Config.options.background.widgets.clock.enable
                     sourceComponent: ClockWidget {
                         screenWidth: bgRoot.screen.width
