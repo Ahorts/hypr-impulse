@@ -117,7 +117,7 @@ Singleton {
             let idx = root.skwdWallpapers.findIndex(w => {
                 if (w.key && currentPath.endsWith(w.key)) return true;
                 if (w.video_file && w.video_file === currentPath) return true;
-                if (w.name && currentPath.endsWith(w.name)) return true;
+                if (w.path && w.path === currentPath) return true;
                 if (w.we_id && currentPath.includes(w.we_id)) return true;
                 return false;
             });
