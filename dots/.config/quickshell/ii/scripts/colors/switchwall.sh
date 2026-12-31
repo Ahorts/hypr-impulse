@@ -502,8 +502,8 @@ main() {
                 noswitch_flag="1"
                 if [[ -z "$imgpath" ]]; then
                     wallpaper_backend=$(jq -r '.background.wallpaperBackend // "builtin"' "$SHELL_CONFIG_FILE" 2>/dev/null)
-                    if [[ "$wallpaper_backend" == "skwd" && -f "$XDG_CACHE_HOME/skwd-wall-v2/last-wallpaper.json" ]]; then
-                        imgpath=$(jq -r '.path // ""' "$XDG_CACHE_HOME/skwd-wall-v2/last-wallpaper.json" 2>/dev/null)
+                    if [[ "$wallpaper_backend" == "skwd" && -f "${XDG_STATE_HOME:-$HOME/.local/state}/skwd-wall-v2/last-wallpaper.json" ]]; then
+                        imgpath=$(jq -r '.path // ""' "${XDG_STATE_HOME:-$HOME/.local/state}/skwd-wall-v2/last-wallpaper.json" 2>/dev/null)
                     fi
                     if [[ -z "$imgpath" ]]; then
                         imgpath=$(jq -r '.background.wallpaperPath' "$SHELL_CONFIG_FILE" 2>/dev/null || echo "")
